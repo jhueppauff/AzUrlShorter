@@ -12,7 +12,7 @@ namespace Shorter.Backend
     /// connection fails inside the Functions host and surfaces as an opaque HTTP 500,
     /// whereas this provider lets the functions report what is actually missing.
     /// </summary>
-    public sealed class TableClientProvider
+    public class TableClientProvider
     {
         private readonly string _connectionString;
         private readonly ConcurrentDictionary<string, TableClient> _clients = new ConcurrentDictionary<string, TableClient>(StringComparer.Ordinal);
@@ -38,7 +38,7 @@ namespace Shorter.Backend
         /// </summary>
         public bool IsConfigured => !string.IsNullOrWhiteSpace(_connectionString);
 
-        public TableClient GetTableClient(string tableName)
+        public virtual TableClient GetTableClient(string tableName)
         {
             if (!IsConfigured)
             {
