@@ -11,6 +11,14 @@ Url shorter based on Azure Static Web Apps and Azure Table Storage
 | `redirectFunction/`| Azure Function that resolves a short key and performs the redirect       |
 | `template/`        | ARM template used to provision the Azure resources                       |
 
+## Tests
+
+```bash
+dotnet test tests/backend.Tests
+dotnet test tests/redirectFunction.Tests
+cd frontend && npm test
+```
+
 ## Frontend
 
 The frontend is a React 19 SPA built with Vite and routed with React Router.
